@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Ulang Tahun</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:url('frozen.jpg') center center no-repeat;
+    background-size:cover;
+    overflow-x:hidden;
+    position:relative;
+}
+
+/* VIGNETTE */
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle at center, transparent 40%, rgba(0,0,0,.6) 100%);
+    pointer-events:none;
+    z-index:0;
+}
+
+.overlay{
+    background:linear-gradient(to bottom, rgba(10,30,60,.6), rgba(5,15,35,.85));
+    min-height:100vh;
+    padding:30px 15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:opacity 1.2s ease;
+    position:relative;
+    z-index:1;
+}
+.overlay.show{opacity:1;}
+
+.curtain{
+    position:fixed;
+    top:0;
+    width:50%;
+    height:100vh;
+    background:linear-gradient(135deg,#0b3c6f,#1e90ff);
+    z-index:9999;
+    transition:transform 1.8s cubic-bezier(.77,0,.18,1);
+}
+.curtain.left{left:0;}
+.curtain.right{right:0;}
+.curtain.open.left{transform:translateX(-100%);}
+.curtain.open.right{transform:translateX(100%);}
+
+.open-btn{
+    position:fixed;
+    z-index:10000;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    padding:16px 32px;
+    border-radius:50px;
+    border:none;
+    font-size:17px;
+    cursor:pointer;
+    color:#fff;
+    background:linear-gradient(135deg,#1e90ff,#00c6ff);
+    box-shadow:0 15px 35px rgba(0,0,0,.6);
+}
+
+.card{
+    max-width:420px;
+    width:100%;
+    backdrop-filter:blur(14px);
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:25px;
+    padding:30px 25px;
+    text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,.6);
+    color:#fff;
+    animation:zoomIn 1.4s ease;
+}
+
+@keyframes zoomIn{
+    from{opacity:0; transform:scale(.85);}
+    to{opacity:1; transform:scale(1);}
+}
+
+h1{
+    margin:0;
+    font-weight:700;
+    font-size:28px;
+    text-shadow:0 0 15px rgba(0,198,255,.8);
+}
+
+.divider{
+    width:70px;
+    height:4px;
+    background:linear-gradient(90deg,#1e90ff,#7fd8ff);
+    margin:15px auto 20px;
+    border-radius:5px;
+}
+
+h2{font-size:18px;margin:15px 0;}
+p{font-size:14px;line-height:1.7;opacity:.9;}
+
+.photo{
+    width:190px;
+    height:190px;
+    border-radius:25px;
+    object-fit:cover;
+    border:4px solid rgba(255,255,255,.5);
+    box-shadow:0 0 30px rgba(0,198,255,.6);
+    margin:10px auto 20px;
+    display:block;
+}
+
+.info{
+    background:rgba(255,255,255,.1);
+    border-radius:15px;
+    padding:15px;
+    margin:18px 0;
+    backdrop-filter:blur(10px);
+}
+
+.btn{
+    display:block;
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    border-radius:40px;
+    font-size:16px;
+    text-decoration:none;
+    color:#fff;
+    background:linear-gradient(135deg,#1e90ff,#00c6ff);
+    box-shadow:0 10px 30px rgba(0,0,0,.6);
+    transition:.3s;
+}
+.btn:hover{transform:scale(1.05);}
+
+iframe{
+    width:100%;
+    height:220px;
+    border:0;
+    border-radius:15px;
+    margin-top:18px;
+}
+
+.snow{
+    position:fixed;
+    top:-10px;
+    color:white;
+    pointer-events:none;
+    animation:fall linear infinite;
+    z-index:2;
+}
+@keyframes fall{to{transform:translateY(110vh)}}
+</style>
+</head>
+
+<body>
+
+<div class="curtain left"></div>
+<div class="curtain right"></div>
+<button class="open-btn" onclick="openInvitation()">❄️ Buka Undangan ❄️</button>
+
+<div class="overlay" id="content">
+<div class="card">
+
+<h1>Undangan Ulang Tahun</h1>
+<div class="divider"></div>
+
+<!-- FOTO SUDAH DISESUAIKAN -->
+<img src="shanya.jpg" class="photo" alt="Shanum & Shafanya">
+
+<h2>
+Shanum Naresha Nurfadillah (5 Th)<br>
+&<br>
+Shafanya Aresya Nurfadillah (1 Th)
+</h2>
+
+<p>
+Dengan penuh kebahagiaan kami mengundang
+Bapak/Ibu/Saudara/i untuk hadir.
+</p>
+
+<div class="info">
+🗓️ <b>21 Februari 2026</b><br>
+⏰ <b>15:00 WIB</b><br>
+📍 Jalan Swadaya II No 74B<br>
+Bojongmenteng
+</div>
+
+<a class="btn"
+href="https://wa.me/6288210931207?text=Halo%20saya%20ingin%20konfirmasi%20kehadiran"
+target="_blank">
+💬 Konfirmasi WhatsApp
+</a>
+
+<iframe
+src="https://www.google.com/maps?q=-6.305539,106.977612&output=embed">
+</iframe>
+
+</div>
+</div>
+
+<audio id="bgMusic" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openInvitation(){
+document.querySelector('.left').classList.add('open');
+document.querySelector('.right').classList.add('open');
+document.querySelector('.open-btn').style.display='none';
+document.getElementById('content').classList.add('show');
+document.getElementById('bgMusic').play();
+}
+
+for(let i=0;i<50;i++){
+let s=document.createElement("div");
+s.className="snow";
+s.innerHTML="❄";
+s.style.left=Math.random()*100+"vw";
+s.style.animationDuration=(4+Math.random()*6)+"s";
+s.style.opacity=Math.random();
+s.style.fontSize=(10+Math.random()*20)+"px";
+document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
